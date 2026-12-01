@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#201d19"><meta name="description" content="生死有命：进入秦朝，体验一场身份、选择与命运交织的古代人生。">
+<title>生死有命｜秦朝人生模拟</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap');
+:root{--ink:#28241e;--muted:#81796d;--paper:#f4efe4;--paper2:#ebe2d2;--red:#9e3d2f;--gold:#b18b4b;--line:#d8cdbb;--green:#566b50;--shadow:0 18px 50px #20180f18}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif SC','Songti SC',serif;min-height:100vh;background-image:radial-gradient(#9c82521a .7px,transparent .7px);background-size:7px 7px}button{font:inherit;cursor:pointer}.shell{width:min(100% - 32px,900px);margin:auto;padding:26px 0 54px}.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:.18em;border-bottom:1px solid var(--line);padding-bottom:13px}.seal{border:1px solid var(--red);color:var(--red);padding:4px 9px;letter-spacing:.12em;transform:rotate(-2deg)}.hero{text-align:center;padding:62px 16px 42px}.eyebrow{color:var(--red);font-size:12px;letter-spacing:.35em}.hero h1{font-size:clamp(38px,8vw,72px);letter-spacing:.08em;line-height:1.2;margin:18px 0 12px;font-weight:900}.hero h1 span{color:var(--red)}.subtitle{font-size:15px;color:var(--muted);letter-spacing:.12em}.hero-rule{width:64px;height:2px;background:var(--gold);margin:28px auto}.intro{max-width:570px;margin:0 auto 30px;color:#61594d;line-height:2;font-size:14px}.primary{background:var(--red);color:#fff;border:0;padding:14px 30px;letter-spacing:.18em;box-shadow:0 7px 0 #69281f;border-radius:2px;transition:.2s}.primary:hover{transform:translateY(2px);box-shadow:0 5px 0 #69281f}.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);padding:10px 18px}.dynasty-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:28px 0}.dynasty{border:1px solid var(--line);background:#fff8;padding:18px 8px;text-align:center;transition:.2s;min-height:115px;color:var(--ink)}.dynasty:hover,.dynasty.selected{border-color:var(--red);background:#fffaf1;box-shadow:inset 0 -3px var(--red);transform:translateY(-2px)}.dynasty strong{display:block;font-size:22px;margin-bottom:7px}.dynasty small{font-size:11px;color:var(--muted);line-height:1.5}.note{font-size:12px;color:var(--muted);text-align:center;line-height:1.8}.panel{background:#fbf8f0;border:1px solid var(--line);box-shadow:var(--shadow);padding:clamp(20px,5vw,42px);position:relative}.panel:before{content:'';position:absolute;inset:7px;border:1px solid #d8cdbb80;pointer-events:none}.hidden{display:none!important}.game-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:24px}.chapter{font-size:12px;color:var(--red);letter-spacing:.16em}.counter{font-size:12px;color:var(--muted);white-space:nowrap}.progress{height:4px;background:#e5dccd;margin:12px 0 30px;overflow:hidden}.progress i{display:block;height:100%;background:var(--red);width:0;transition:width .35s}.qtitle{font-size:clamp(21px,4vw,30px);line-height:1.65;margin:0 0 12px}.qdesc{color:var(--muted);font-size:13px;line-height:1.9;margin-bottom:24px}.options{display:grid;gap:11px}.option{width:100%;text-align:left;background:#fffdf8;border:1px solid var(--line);padding:15px 17px;display:flex;gap:13px;align-items:flex-start;color:var(--ink);line-height:1.75;transition:.18s}.option b{color:var(--red);font-weight:600;flex:none}.option:hover{border-color:var(--gold);background:#fff9eb;transform:translateX(3px)}.option:disabled{cursor:default;opacity:.7}.feedback{margin-top:20px;padding:14px 16px;background:#f0e9dc;border-left:3px solid var(--gold);font-size:13px;line-height:1.9;color:#5d5549}.feedback.death{border-color:var(--red);background:#f5e7e1}.nextrow{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}.statline{display:flex;gap:14px;color:var(--muted);font-size:12px}.statline strong{color:var(--ink)}.result{text-align:center;padding:25px 5px}.result .stamp{width:112px;height:112px;border:3px double var(--red);border-radius:50%;display:grid;place-items:center;margin:0 auto 24px;color:var(--red);font-size:30px;transform:rotate(-8deg)}.result h2{font-size:clamp(30px,7vw,48px);margin:8px 0 14px}.result .lead{color:var(--red);letter-spacing:.12em;font-size:14px}.story{max-width:610px;margin:24px auto;padding:20px 22px;background:#f1eadc;text-align:left;line-height:2.1;font-size:14px;border-left:3px solid var(--gold)}.cause{max-width:610px;margin:0 auto 20px;text-align:left;padding:18px;background:#f4e5df;border:1px solid #d8b5a8;line-height:2;font-size:14px}.cause h3{margin:0 0 8px;color:var(--red);font-size:15px}.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px}.tag{font-size:12px;border:1px solid var(--line);padding:5px 10px;color:var(--muted)}.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}.footer{text-align:center;color:#a39a8d;font-size:11px;margin-top:38px;line-height:1.8}.modal{position:fixed;inset:0;background:#1c1915b8;display:grid;place-items:center;padding:20px;z-index:5}.modalbox{background:var(--paper);max-width:480px;padding:30px;border:1px solid var(--gold);line-height:2}.modalbox h3{margin-top:0;color:var(--red)}
+@media(max-width:620px){.shell{width:min(100% - 22px,900px);padding-top:16px}.hero{padding:42px 8px 28px}.dynasty-grid{grid-template-columns:repeat(2,1fr)}.dynasty:last-child{grid-column:span 2}.dynasty{min-height:90px;padding:13px 6px}.panel{padding:23px 17px}.option{padding:13px}.game-head{align-items:flex-start}.statline{gap:9px}.topline{font-size:10px}}
+</style></head>
+<body><main class="shell">
+<div class="topline"><span>卷一 · 生于乱世</span><span class="seal">生死有命</span></div>
+<section id="home"><header class="hero"><div class="eyebrow">一场关于命运、选择与生存的历史实验</div><h1>生死<span>有命</span></h1><div class="subtitle">如果生在古代，你能活到第几岁？</div><div class="hero-rule"></div><p class="intro">你将出生在一个真实的历史时代。家世、性别、出身与每一次抉择，都会改变你的人生。<br>乱世不会给你重来一次的机会。选错了，故事就到这里。</p><button class="primary" id="begin">开始你的古代人生</button></header>
+<div class="eyebrow" style="text-align:center">目前开放：秦朝篇</div><div class="dynasty-grid" id="dynasties"></div><p class="note">每个朝代最多推进30个人生节点（含出身设定），部分情境会因身份与能力不适用而跳过。答题过程中可能随时死亡。<br>本测试为历史情境创作，不代表真实个体的统计生存概率。</p></section>
+<section id="game" class="hidden"><div class="panel"><div class="game-head"><div><div class="chapter" id="chapter">秦 · 出生</div><div class="note" id="eraName"></div></div><div class="counter" id="counter">第 1 / 30 题</div></div><div class="progress"><i id="bar"></i></div><h2 class="qtitle" id="question"></h2><div class="qdesc" id="context"></div><div class="options" id="options"></div><div id="feedback"></div><div class="nextrow"><div class="statline"><span>生存值 <strong id="score">12</strong></span><span>隐患 <strong id="risks">0</strong></span></div><button class="primary hidden" id="next">继续前行</button></div></div><div class="footer">你的每一次选择，都会被命运记下。</div></section>
+<section id="ending" class="hidden"><div class="panel"><div class="result"><div class="stamp" id="stamp">终</div><div class="lead" id="resultLead">命运已定</div><h2 id="resultTitle"></h2><div class="tags" id="resultTags"></div><div class="story" id="story"></div><div id="cause"></div><div class="result-actions"><button class="primary" id="again">再活一次</button><button class="ghost" id="copy">复制我的结局</button></div></div></div><div class="footer">《生死有命》· 秦朝篇</div></section>
+</main><div class="modal hidden" id="modal"><div class="modalbox"><h3>先说好</h3><p>这不是历史知识考试，而是一场生存模拟。部分选项会带来即时死亡，部分选择会留下隐患，在未来某个时刻反噬。秦朝篇会区分性别、家庭出身与识字能力：不识字不会凭空获得文书差事；女性不会被默认套用成年男性的常规徭役与兵役，但会面对男丁离家后的家庭劳作、供给与避乱压力。秦代女性是否在特定情形下承担某些国家劳役，学界仍有讨论，本篇不把争议说成确定的普遍制度。历史人物与重大事件依据史实设置，普通人的具体遭遇属于情境化演绎。</p><button class="primary" id="closeModal">我准备好了</button></div></div>
+<script>
+const dynasties=[
+{id:'qin',name:'秦',period:'前221—前207年',event:'秦末 · 陈胜吴广起义',desc:'帝国初定，徭役与严法之下暗流涌动'},
+{id:'han',name:'汉',period:'前202—220年',event:'西汉 · 七国之乱',desc:'诸侯坐大，中央与封国的战争一触即发'},
+{id:'tang',name:'唐',period:'618—907年',event:'安史之乱 · 755—763年',desc:'盛世骤裂，战火席卷河北、河南与关中'},
+{id:'song',name:'宋',period:'960—1279年',event:'北宋 · 靖康之变（1126—1127年）',desc:'围城、议和、搜括与北迁，汴京风云变色'},
+{id:'ming',name:'明',period:'1368—1644年',event:'仁宣之治至土木之变（1425—1449年）',desc:'治世积累之下，亲征溃败与北京保卫战接踵而至'}];
+const birth=[
+{q:'你以什么身份来到这个世上？',c:'性别会影响你在这个时代承担的义务、拥有的机会，以及家庭与社会对你的期待。',opts:[['男','male',0],['女','female',0]]},
+{q:'你出生在怎样的家庭？',c:'古代的出身往往决定了你能接触的资源，也决定了别人如何看待你。',opts:[['士：读书人、低级官吏或地方士族','士',1],['农：自耕农或佃农','农',0],['工：手工业者、匠户','工',0],['商：坐贾或行商之家','商',0]]},
+{q:'你的家族能给你多少支持？',c:'遇到灾荒、征役或战乱时，家族可能是你的退路，也可能成为你的负担。',opts:[['强宗族：族中有人、有田、有资源','强宗族',2],['小家庭：父母或配偶可以互相照应','小家庭',1],['依附他人：寄居亲戚或主家','依附',0],['孤身一人：无可靠亲族','孤身',-2]]},
+{q:'你成长的地方是？',c:'地理位置会影响你遇到的风险。请选一个最接近你出身的环境。',opts:[['京畿/都城附近','京畿',0],['州县乡村','乡村',1],['边镇/军事要地','边镇',-1],['商路/水陆交通要冲','商路',0]]}
+];
+const banks={
+qin:[
+'秦统一后，县廷开始清查户籍。你尚在家中成长，家里被要求申报人口与田产。','数年过去，你已长成。里正传来徭役名册，你被列入本次征发。','县中征发人手修筑道路，你被点到名。','押送粮食的队伍即将出发，路途遥远且补给有限。','家中长辈病重，巫医与药材都要花钱。','你发现邻里有人私藏旧国兵器，亭卒正在挨户盘查。','一名游士在市集中议论秦政，围观者越来越多。','县廷需要识字者誊写文书，你有机会谋一份差事。','家中田地因征发劳力而无人耕种，秋收眼看要误。','你听说朝廷将迁徙部分人口去边郡实边。','一名旧六国贵族请你替他藏起一件物品。','你被要求参与修建大型工程，工地疾病不断。','邻里发生盗窃，亭长要求各家互相告发。','你攒下了一点钱，想为家人换一个更安全的住处。','县吏要求你协助核验里中户籍，旧识可能因此受牵连。','秦始皇东巡的消息传来，沿途开始征发民夫与车马。','你听说北方边郡急需粮草，县中正在征调运输人手。','家中有人因迟到未完成差役，被押到县廷问罪。','你发现一份文书上的日期被人改动，知情者不止你一个。','一场疫病在乡里蔓延，邻近几户已经闭门不出。','秦二世即位后，地方征发并未减轻，乡里怨声渐起。','你听说陈胜、吴广率戍卒在大泽乡起事，消息真假难辨。','县令召集城中丁壮守城，要求各户出人。','起义军声势扩大，县城内开始搜查秦吏与富户。','你听说周文率军西进，秦廷命章邯组织骊山刑徒反击。','起义军内部传来吴广被杀的消息，军中人心不稳。','县城几经易手，旧日官吏与新来的军队都在查问身份。','秦军与起义军交战，乡间道路被溃兵与流民堵塞。','秦廷的控制正在瓦解，你必须决定带家人去哪里。','天下局势渐定，你回望这些年，准备安排余生。'
+],
+han:[
+'你出生在汉景帝时期，家中长辈常谈起文景年间的休养生息。','你所在的郡国有自己的官吏体系，地方政令与朝廷并不总一致。','吴国盐铁与铸钱带来财富，商旅往来频繁。','你到了适婚年龄，家中开始为你议亲。','地方官府征调粮食与劳力，乡里正在核算各户承担。','你有机会进入郡县做小吏，需熟悉文书与律令。','吴王刘濞在封国内势力很大，市井开始流传朝廷削藩的消息。','朝廷削藩的诏令传到地方，封国官员神色紧张。','你听说吴王联络楚、赵、胶西、胶东、甾川、济南等国。','吴王以“诛晁错，清君侧”为名起兵，地方军队开始集结。','你所在的县城需要决定是否响应吴国的征发。','朝廷派来的使者要求地方表明立场，旧关系变得危险。','商路被军队截断，盐铁与粮食的价格迅速波动。','一名官员暗示你提供邻县的兵员与粮草情况。','吴军与朝廷军队交战，百姓开始向远离战场的县乡迁移。','梁国方向战事吃紧，过路军队不断征粮。','你听说周亚夫率军出征，朝廷准备从战略上拖住吴军。','军中传言朝廷可能议和，地方豪强开始观望。','晁错被腰斩于长安东市的消息传来，吴军却没有因此罢兵。','吴军粮道受阻，败局的传闻开始扩散。','周亚夫军队持续推进，封国内部出现逃亡与倒戈。','吴王刘濞败走，七国叛乱逐渐被平定。','战后朝廷清查参与叛乱的官吏与豪强。','封国旧官被撤换，中央任命的官员陆续接管地方事务。','盐铁与铸钱等利益重新分配，旧日商路发生变化。','你曾经帮助过的一方如今失势，有人开始翻旧账。','乡里因战乱与征发出现田地荒废，粮食短缺。','你需要决定是否离开原籍，去新的郡县谋生。','战后秩序逐渐恢复，家族希望你安排子女与产业。','多年过去，你回想七国之乱，准备为自己的人生收尾。'
+],
+tang:[
+'你出生在开元年间，家中长辈常说天下承平、商旅繁盛。','你所在的地方靠近驿道，往来文书与军情频繁。','家中希望你读书应举，或学习一门能谋生的手艺。','你到了适婚年龄，家族开始考虑门第与财产。','地方官府征调劳力，你需要在农事与差役间做选择。','你听说安禄山兼领范阳、平卢、河东等地节度使，势力日盛。','朝廷与边镇之间的消息越来越紧张，商旅开始减少。','天宝十四载，安禄山以讨伐杨国忠等为名在范阳起兵。','叛军沿河北南下，沿途州县急忙组织防御。','洛阳失守的消息传来，逃难的人群涌向道路。','你所在的州县开始征发粮草、车马与壮丁。','有人劝你投靠叛军，有人劝你等待朝廷军队。','长安局势危急，唐玄宗离京入蜀。','灵武传来消息，太子李亨即位，是为唐肃宗。','你在逃亡途中遇到溃兵，他们正在寻找粮食与马匹。','道路上出现饥民与流民，客店不再接纳陌生人。','叛军控制区要求登记户口，拒绝登记可能引来怀疑。','你听说郭子仪、李光弼等将领正在组织反攻。','回纥援军参与唐军收复两京的行动，军队沿途征集补给。','长安收复，但故乡仍在叛军控制或战火波及之中。','安禄山被杀，叛军内部发生权力更替，局势并未立即结束。','史思明重新起兵，河北与河南战事再起。','你家中有人失散，邻里开始互相打听亲人的下落。','唐军逐步推进，地方势力开始判断最终胜负。','史朝义败亡，持续多年的叛乱走向结束。','战后户籍与田地需要重新清点，旧有产业未必还能找回。','你是否返回故乡，还是在新地方重新安家？','地方藩镇势力增强，新的军政秩序正在形成。','你年老体衰，家中后辈希望知道你如何熬过乱世。','你回望安史之乱后的余生，决定把最后的家业交给谁。'
+],
+song:[
+'你出生在北宋末年，汴京繁华，商铺与市井昼夜不息。','家中有人读书应举，也有人经营店铺或耕种田地。','你所在的街坊常有外地商旅，近年边境消息却越来越紧张。','你到了适婚年龄，家中开始商议婚事与嫁妆。','朝廷为应对边事征调钱粮，地方税赋与物价起伏。','金军南下的消息传来，汴京开始加固城防。','金军围困开封，城外道路与漕运受到影响。','朝廷内部主战与议和意见相持，民间无法判断局势。','金军攻破开封外城后，提出议和并索取巨额金银与物资。','官府开始向城中各户搜括金银、绢帛与财物。','你家被要求交出财物，隐匿财产可能遭到搜检。','城中粮食供应紧张，米价不断上涨。','金方提出额外的人口与女性名额要求，城中恐慌加剧。','朝廷要求百姓配合交纳物资，街巷中开始出现争抢。','城门与渡口受到管制，私自出城风险极高。','你听说宋钦宗曾亲赴金营，城内议和仍未带来安稳。','饥荒与疾病在城中蔓延，邻里开始寻找树叶、猫犬充饥。','有人提议趁夜离城，城外道路却有金兵与溃兵盘查。','金军索取人员，宗室、官员家眷与民间女子都陷入恐惧。','你必须决定如何安置家中女性与年幼者。','靖康二年，徽宗、钦宗及大量宗室官员被押送北上。','城中百姓被要求继续交纳物资，许多家庭已经一无所有。','你听说金军分路北撤，俘虏队伍将经过城外道路。','你在混乱中与家人失散，四处打听消息。','有人试图混入南下人群，前往江淮地区。','北方故土与旧产业已难以维持，南迁成为现实选择。','你抵达新的州县，却发现当地也承受大量流民压力。','朝廷在南方重建秩序，新的户籍与税赋安排开始推行。','你在南方重新谋生，家中子女需要接受新的生活。','多年后，你回忆汴京陷落，准备写下自己的晚年。'
+],
+ming:[
+'你出生在洪熙、宣德年间，朝廷政治相对平稳，仓储充实。','家中长辈希望你读书、学艺或继承田产与店铺。','你所在的地区可能因漕运、织造或边贸而兴盛。','你到了适婚年龄，家族开始考虑门第与产业。','地方官府核查田赋与徭役，你需要安排家中劳力。','宣德年间，朝廷对地方事务进行整顿，官员升迁与调任频繁。','苏州等地出现采办促织等贡物的差事，民间负担并不均等。','家中有人被要求寻找稀有促织，完不成差事可能受责。','你有机会参加科举、进入官府，或经营手艺与商业。','边镇传来蒙古部众活动的消息，朝廷开始调整防务。','你听说宦官王振在英宗身边影响日增。','官员之间对是否迎合王振出现分歧，你需要谨慎处世。','正统十四年，瓦剌势力增强，边境军情不断传入京师。','英宗在王振影响下决定亲征，京城与沿途开始征调。','大军出征，随驾人员与运输队伍陆续离京。','土木堡一带军情恶化，军队补给与行军秩序出现问题。','明军在土木堡惨败，英宗朱祁镇被俘。','败讯传回北京，朝廷与百姓都陷入震动。','于谦等主张固守北京，朝廷拥立朱祁钰为帝。','瓦剌军逼近北京，城防开始整备。','你家附近征集守城物资，百姓需要决定是否留下协助。','北京保卫战打响，德胜门等处发生激战。','瓦剌军攻城受挫，北京城暂时守住。','英宗被俘的消息持续影响朝局，朝廷开始安排防务与民生。','英宗后来被送回，居于南宫，朝局仍有暗流。','景泰年间，地方逐步恢复生产，但边防压力没有消失。','你曾经的选择可能因官员更替或旧账清查而再次被提起。','夺门之变发生，英宗复辟，朝中人事重新洗牌。','你需要决定是否继续留在原地，还是带家人迁居。','多年后，你回望仁宣以来的几十年，准备安排家族后事。'
+]};
+// 秦朝专属选项：每个节点围绕当下事件设计，不再抽取通用策略模板。
+const qinChoices=[
+// 0-3 出生身份仍使用通用身份题
+null,null,null,null,
+[
+['主动向里正申报户籍，避免隐匿人口','把家中实际人口如实报上，暂时平稳。',1,null],
+['请族中长者出面核对旧籍','有人情可用，但若旧籍对不上，反而会被注意。',0,'户籍前后不一，留下待核查记录'],
+['隐瞒一个已经成年的家人','你暂时保住了劳力，但户籍欺诈可能牵连全家。',-1,'隐匿人口的事可能被追查'],
+['趁夜带家人离开原里','你避开了眼前的登记，却失去原有土地与邻里庇护。',-1,'离籍逃亡，可能被亭卒盘查']
+],
+[
+['按名册应役，提前准备口粮和草鞋','你按期到达征发地点，至少没有因失期触法。',1,null],
+['请邻里代为照看田地，自己按期出发','家中生产受影响，但你避免了逃役嫌疑。',1,'家中劳力不足，秋收可能减产'],
+['拿钱请人替役','你保住了自己的时间，但替役者若被查出不合名册，麻烦会回来。',0,'替役关系可能被查问'],
+['躲进山中，等征发过去','短期避开差役，但同伍与里正会报告缺员。',-2,'逃避徭役，已被里中注意','你躲役的消息被告发。秦法下逃避征发可能遭严厉惩处，你被捕后死于县廷刑罚。']
+],
+[
+['按期到工地，尽量争取较轻的工序','你没有逃避征发，暂时避开失期之祸。',1,null],
+['向县吏说明家中病患，请求缓役','县吏核验后准你暂缓，但欠下的人情并不便宜。',1,'缓役申请留下记录'],
+['带着干粮和药草，准备长期服役','你做好了最坏打算，途中仍要面对疾病与劳损。',0,'长期服役损耗体力'],
+['伪造病籍，拒绝出工','验籍时破绽暴露，你被押回县廷。',-2,'伪造病籍被查出','伪造病籍、拒不出工被认定为抗役。你遭到拘捕并被处以重刑，最终死于刑罚。']
+],
+[
+['随队出发，沿途按规定领取口粮','路途辛苦，但你留在有组织的运输队伍中。',1,null],
+['把口粮分成几份，防备途中断供','你减少了短期饥饿风险，也避免一次耗尽口粮。',1,null],
+['私下多带一袋粮，藏在车底','你有了额外储备，但途中搜检时可能被当作侵吞官粮。',0,'私藏粮食可能引来搜检'],
+['趁夜脱队，独自抄近路回乡','你脱离队伍后迷失道路，且被当作逃役者追查。',-2,'擅自脱队，失去队伍保护','你擅自脱队后被巡查人员截获。按逃役处理押解途中，你因伤病与惩罚未能活下来。']
+],
+[
+['卖掉一部分粮食，请医者诊治','家中存粮减少，但长辈得到及时照料。',1,'家中存粮减少'],
+['请邻里帮忙采药，自己照料病人','你省下钱财，也得到邻里的照应。',1,null],
+['把病人送到亲族家中休养','照料压力减轻，但亲族也要承担额外负担。',0,'亲族之间留下人情债'],
+['不再花钱，听天由命','病情恶化，家中失去一位重要劳力与支柱。',-2,'家中病患无人照料']
+],
+[
+['立即向亭长报告可疑兵器','你避免被视作窝藏兵器，但邻里关系从此紧张。',1,'邻里可能怀疑你告发'],
+['劝邻居主动交出兵器','事情暂时没有扩大，你也没有直接卷入告发。',1,null],
+['装作没有看见，远离此事','你保住了表面平静，但若被查问，知情不报会成为麻烦。',0,'知情不报的嫌疑'],
+['替邻居把兵器转移到别处','你卷入了实质藏匿行为，盘查一旦追到你便难以脱身。',-2,'参与藏匿兵器','兵器转移途中被发现，你被认定参与私藏兵器。秦末政治紧张，县廷将你作为潜在反叛者处置，你死于拘捕后的刑罚。']
+],
+[
+['立刻离开人群，不参与议论','你没有留下公开立场，避开了当下冲突。',1,null],
+['只听不说，记下官府动向','你获得一些消息，但仍需谨慎判断真假。',0,null],
+['公开附和游士，表达对秦政不满','你得到少数人的认同，也进入亭卒视线。',-1,'公开议论秦政，被人记住面貌'],
+['当众斥责游士并向官府邀功','你可能得到短暂赏识，也可能被卷入后续告发与报复。',0,'与游士结怨']
+],
+[
+['接受县廷差事，认真誊写文书','识字能力让你获得较稳定的口粮与身份。',2,null],
+['先向熟悉的小吏请教秦律与格式','你没有贸然接活，先降低写错文书的风险。',1,null],
+['借差事接近官府，打听征发名单','消息可能有用，但打探公文容易惹来怀疑。',0,'打探官府文书的行为可能被留意'],
+['替人篡改文书换取钱财','一次改动可能牵出整条关系链，风险极高。',-2,'文书造假留下把柄','你篡改的文书在复核时被发现。相关人员互相推诿，你被当作主犯处置，死于秦法刑罚。']
+],
+[
+['向邻里借劳力，抢在农时前完成耕种','你欠下人情，但保住了部分收成。',1,'欠下邻里人情'],
+['减少耕种面积，优先照料最好的田','收成不丰，却避免把有限劳力耗尽。',1,null],
+['卖掉部分田地，换取粮食与现金','你获得眼前周转，但家产开始缩水。',0,'田产减少'],
+['隐瞒田地荒废，继续拖欠赋税','短期保住田地，核查时却可能被追缴并处罚。',-2,'田赋拖欠可能被追查']
+],
+[
+['按迁徙令准备，尽早整理家当','迁徙辛苦，但你有时间安排家人和财物。',1,null],
+['申请留在原地，说明家中确有困难','若理由被认可，你能留下；否则会被视为抗命。',0,'迁徙申请可能被复核'],
+['把贵重物品交给可信亲族保管','你减少迁徙损失，但与亲族形成新的依赖。',1,'财物寄存亲族处'],
+['举家躲避迁徙，不再登记','你失去户籍与原有保障，后续盘查可能致命。',-2,'拒绝迁徙、脱离户籍','你全家躲避迁徙后被搜捕。你被认定抗拒官府迁令，拘捕途中死于冲突。']
+],
+[
+['拒绝贵族请求，称自己不知情','你避免直接卷入，但可能得罪对方。',1,null],
+['要求对方写下托付凭据','你试图自保，却留下自己知情的证据。',0,'与旧贵族往来留下凭据'],
+['只答应暂存，不询问物品来历','你把风险带回家中，之后很难证明自己不知情。',-1,'家中藏有来历不明物品'],
+['收钱藏匿，并承诺绝不泄露','你获得钱财，也把自己变成可被追查的同谋。',-2,'藏匿旧贵族物品','藏匿物品被搜出后，你无法解释来源。官府将你视为旧国势力同党，你死于拘捕后的处置。']
+],
+[
+['申请调去较轻的工序，保留体力','你仍在工地，但降低了劳损风险。',1,null],
+['与工友轮流照看病弱者','互助让你们撑过一段艰难日子。',1,'工友互助可能拖慢工期'],
+['用积蓄换取药物和干净饮水','你花掉储蓄，降低染病风险。',1,'积蓄明显减少'],
+['趁夜逃离工地','你暂时离开疫病区，却成为逃役者。',-2,'工地逃役被登记','逃离工地后你被追捕，押送途中染病又遭惩处，最终死去。']
+],
+[
+['配合亭长逐户查问，但不诬告他人','你履行了差事，也避免制造新的仇怨。',1,null],
+['只提供自己亲眼所见的线索','你没有扩大指控，降低了误伤邻里的可能。',1,null],
+['为保护熟人而隐瞒关键线索','熟人暂时脱身，但你可能被认为知情不报。',0,'包庇邻里可能被追查'],
+['随意指认一个与自己有过节的人','你把私人恩怨带进官府，日后也可能被反咬。',-2,'诬告他人留下口实']
+],
+[
+['买下邻近村落的小块田地','离开原处的风险降低，但需要更多本钱。',1,'积蓄减少'],
+['把钱换成耐储存的粮食','你优先保障生存，不再追求扩大产业。',1,null],
+['把钱借给商旅，约定高息归还','可能获利，也可能遇到商旅失踪或赖账。',0,'借贷回款不确定'],
+['把全部积蓄押在一次投机上','一旦失败，家中便没有应急余地。',-2,'家庭失去应急储备']
+],
+[
+['按实核验，不替任何人改动籍册','你保住了差事，也避免日后被追究。',1,null],
+['先提醒旧识自行补正户籍','你给了对方机会，但也可能被视为通风报信。',0,'曾提醒他人规避核查'],
+['把不利记录暂时压下','你帮助了旧识，却把风险留在自己手里。',-1,'压下户籍问题的记录'],
+['收钱替人删除户籍信息','这不是小小通融，一旦复核便可能被重罪追究。',-2,'收钱篡改户籍','户籍复核发现删改痕迹，你被认定受财枉法。你遭到拘捕，最终死于刑罚。']
+],
+[
+['按规定提供车马，但要求登记损耗','你承担了征发，也为家中留下可追索的凭据。',1,'家中牲畜与车马受损'],
+['把家中老弱先送到亲族处','你减少家人被临时征用的风险。',1,'家人暂时分居'],
+['藏起最好的牲畜，只交次等车马','你保住了生产工具，但可能被查出隐匿。',0,'隐匿牲畜可能被追查'],
+['拒绝征发，带车马逃走','道路已被亭卒控制，你被截获并按抗命处置。',-2,'拒绝东巡征发','你拒绝提供车马并逃离，途中被追兵截获。抗拒征发的罪名使你遭到严厉处置，最终死去。']
+],
+[
+['按县令要求交粮，保留家中口粮底线','你完成征调，也没有把家人推入断粮境地。',1,'家中粮食减少'],
+['用钱购买粮食后再交纳','你保住了基本口粮，但现金所剩不多。',0,'现金储备减少'],
+['与邻里合力运输，分担路途风险','结伴降低了途中被抢掠的风险。',1,null],
+['把粮食藏起来，谎称家中无粮','核查若发现隐匿，你可能被认定抗拒征调。',-2,'隐匿官府征调粮','藏粮被查出，你被认定抗拒军需征调。押解途中遭遇冲突，最终死于乱军。']
+],
+[
+['立即带家人去县廷说明情况','你没有逃避责任，争取到核实事实的机会。',1,null],
+['请邻里作证，证明他并非故意迟到','证词可能帮上忙，但邻里也因此卷入。',1,'邻里证词可能引来追问'],
+['拿钱疏通押解的小吏','你争取到片刻宽限，却留下行贿隐患。',0,'行贿关系可能被揭发'],
+['趁押解途中劫人逃走','你和家人都被卷入追捕，几乎没有退路。',-2,'劫夺被押人员','劫人逃亡失败，你被当场射杀，家人也遭到牵连。']
+],
+[
+['把文书交给上级复核，说明自己发现的疑点','你把决定交给更高层，避免擅自处理。',1,null],
+['私下询问经手小吏，确认是否笔误','你先查明情况，但对方可能销毁线索。',0,'私下查问文书改动'],
+['把文书副本藏起来，留作自保','你保存证据，也可能因私藏官文书惹祸。',0,'私藏官府文书'],
+['直接撕毁文书，假装从未见过','毁坏文书被发现后，你成为最容易被追责的人。',-2,'毁坏官府文书','文书被发现遭到毁坏，你被认定妨害官府办事，最终死于拘捕后的刑罚。']
+],
+[
+['把病人隔离，烧煮饮水并清理污物','你减少了家中交叉感染的机会。',1,null],
+['请邻里轮流送食，不让病人外出','你得到帮助，也避免疫病继续扩散。',1,'邻里互助消耗人情'],
+['带家人暂住村外，等疫情过去','迁居有风险，但可能避开最严重的疫区。',0,'临时迁居，生活不便'],
+['隐瞒病情，继续参加集市与聚会','疫病扩散后你家被视为传染源，粮食和照料都中断。',-2,'疫病期间隐瞒病情']
+],
+[
+['不轻信传闻，先确认消息来源','你避免因谣言贸然行动。',1,null],
+['让家中青壮准备干粮与避难路线','你开始为局势恶化做准备。',1,'家中开始储粮'],
+['暗中联络邻里，约定互相照应','互助网络可能救命，也可能被误认作结党。',0,'邻里结社可能受盘查'],
+['公开散布反秦言论，号召乡民响应','你成为官府注意的对象，局势一旦失控便难以脱身。',-2,'公开鼓动反秦','你公开鼓动乡民反秦，被县中官吏锁定。起义尚未控制当地，你先被捕处死。']
+],
+[
+['带家人入城，服从守城安排','城墙暂时提供保护，但粮食会逐渐紧张。',1,'城内粮食压力增加'],
+['留在乡间，避开城门与军队','你避开守城征发，却暴露在乡间冲突中。',0,'乡间缺乏稳定保护'],
+['把老人孩子送往亲族村落','家人暂时分散，降低全家同时遭难的风险。',1,'家人分散居住'],
+['拒绝出人并与守城军士冲突','你被当作扰乱军心者，当场遭到处置。',-2,'拒绝守城征发','守城军士将你的行为视作临阵扰乱，你在冲突中被杀。']
+],
+[
+['留在家中，准备应对城内盘查','你不主动站队，尽量降低被误认的风险。',1,null],
+['带着家人投奔可信的乡里长者','熟人关系给了你暂时的庇护。',1,'欠下宗族人情'],
+['把家中财物分散藏匿','你减少一次被搜空的风险，但藏匿地点可能泄露。',0,'财物藏匿地点可能暴露'],
+['冒充秦吏亲属，借身份脱身','身份经不起核验，一旦被识破后果严重。',-2,'冒充官吏亲属','你的身份被查穿，双方都不肯收留你。你在抓捕冲突中被杀。']
+],
+[
+['投靠熟悉的乡里势力，先求一处落脚地','你有了暂时庇护，但必须谨慎选择依附对象。',1,'依附地方势力'],
+['避开骊山方向，带家人向乡间转移','你绕开秦军集结区域，减少直接卷入战事的可能。',1,'迁移途中耗费财物'],
+['留在原地，观察秦军调动','你保留原有产业，但可能被战事突然波及。',0,'仍处在军事通道附近'],
+['加入一支来历不明的武装队伍','你没有查清对方身份，很可能被当作敌对人员。',-2,'加入身份不明的武装','这支队伍被秦军当作叛军清剿，你在交战中被杀。']
+],
+[
+['不参与吴广部下的内斗，尽快离开军营','你避开军中权力争斗，寻找安全退路。',1,null],
+['继续为军中做饭、运粮等非战斗工作','你留在队伍边缘，暂时避开直接冲突。',0,'仍受军队调遣'],
+['向熟悉的军吏打听队伍下一步去向','你试图掌握动向，但军中消息真假难辨。',0,'打听军情可能受疑'],
+['指认同伴谋反，试图邀功','军中人人自危，你的告发可能被视为争权手段。',-2,'卷入军中告发','你的指认被认定为构陷，双方冲突中你遭到杀害。']
+],
+[
+['秦军到来前带家人离开县城','你避开正面攻城，代价是放弃部分家产。',1,'离城后产业难以保全'],
+['留在城中，协助守门并听从县令安排','你有城防保护，但一旦城破也无处可退。',0,'城内被围困风险增加'],
+['向县令说明家中有老人孩子，请求免于守城','若获准，你能照料家人；若拒绝则仍需出人。',1,'免役请求可能被复核'],
+['打开城门迎接起义军，赌新政权善待百姓','你押注局势变化，但若秦军反攻，最先遭殃的可能是你。',-1,'被视作主动迎降者']
+],
+[
+['把家中余粮分藏，避免一次被搜尽','你降低了被单次搜掠掏空的风险。',1,'粮食分藏可能被发现'],
+['与邻里共同守住水井和粮仓','互助能减少抢掠，但也会让你暴露在冲突前线。',1,'邻里共同守护物资'],
+['带家人躲进附近山村','你暂时避开军队，但山路和补给都不可靠。',0,'山中避难，补给有限'],
+['独自携财逃跑，不顾家人','你或许跑得更快，但失去家人支持，也可能被流兵盯上。',-2,'独自携财逃亡']
+],
+[
+['随秦军正规队伍撤离，避免落单','你有组织地撤退，仍要面对军队溃散的危险。',1,null],
+['绕开战场，走熟悉的乡间小路','熟悉地形可能帮你避开军阵，但道路也可能被封锁。',1,'乡间道路不再安全'],
+['向当地村落求宿，等战事过去','你获得一夜安身处，却需要面对村民的戒备。',0,'寄居他人，缺少保障'],
+['穿过交战双方之间的近路','你误入两军交锋地带，被乱军践踏而死。',-2,'误入交战区域','你抄近路时正遇秦军与起义军交战，死于乱军践踏与兵刃。']
+],
+[
+['带家人去相对稳定的乡里，重新置办田地','你放弃旧居，换来较可持续的生活。',1,'旧产业难以恢复'],
+['留在原县，等待新政权建立秩序','你保住熟悉的土地，但政权更迭仍有风险。',0,'仍处在权力更替中心'],
+['投靠能提供保护的地方豪强','你换得庇护，也可能被卷入豪强争斗。',0,'依附关系可能成为负担'],
+['趁乱加入军队，试图靠战功翻身','你主动走进战场，生死不再由自己掌握。',-1,'从军后长期暴露于战场']
+],
+[
+['把剩余田产分给子女，自己减少劳作','你为晚年留出余地，也让下一代承担家业。',1,null],
+['继续经营小生意，维持家中现金收入','你保持了谋生能力，但仍需面对市场波动。',1,null],
+['投靠子女生活，接受家中照料','你不再独立掌握财物，但有人照应。',0,'晚年依赖子女'],
+['再次远行谋生，赌一把晚年机会','年老体弱让远行格外危险，你可能再也回不了家。',-1,'晚年远行风险']
+]
+];
+// 秦朝人生最多30个节点：4个身份节点、1个教育节点、最多25个具体人生事件。
+// 并非每个事件都适用于每个人；不具备识字能力者不会凭空获得县廷文书差事。
+const qinTimeline=[0,1,2,4,5,7,8,9,10,12,14,15,16,17,18,20,21,22,23,24,25,26,27,28,29];
+// 女性角色不默认承担成年男性的常规更卒、兵役或戍役；事件改为呈现男丁被征发后家庭承担的压力。
+const qinFemaleOverrides={
+1:{q:'县里核定成年男子的徭役名册，家中一名男丁被列入其中。接下来一段时间，家里的田地和生计要由你照料。',c:'秦代常规徭役、兵役主要以成年男子为对象。女性并非因此没有负担：男丁离家后，农业、纺织、照料老人孩子等事务往往落到家中女性身上。',opts:[
+['安排亲族轮流帮忙耕种，自己照料家中','田地有人照看，但需要欠下亲族人情。',1,'亲族人情债'],
+['减少耕种面积，先保证口粮田','收成可能减少，但能避免家中劳力被拖垮。',1,null],
+['把部分田地租给邻里，换取稳定粮食','你失去部分收成，却获得较确定的口粮。',0,'田地收益减少'],
+['独自承担全部农活，不向任何人求助','你硬撑下来，但劳累和误农风险会不断累积。',-2,'独自承担全部农活，体力透支'] ]},
+2:{q:'县里征调壮丁修路，家中成年男子被点名。你需要在田地、口粮和家人之间作出安排。',c:'这次征发针对被登记的成年男丁。你本人不因女性身份自动列入同一份常规役名册，但家庭会直接承受劳力缺口。',opts:[
+['提前安排邻里代耕，自己负责家中纺织与照料','生产没有完全停摆，但你要承担更多日常劳动。',1,'家中劳动负担加重'],
+['把田地托给可信亲族，按收成分粮','能保住耕作，也要承担分粮与人情成本。',1,'与亲族约定分粮'],
+['卖掉一部分田地，换取眼前口粮','暂时度过难关，家中生产基础却缩小了。',0,'田产缩水'],
+['隐瞒男丁去向，谎称家中无人应役','若户籍与邻里供述对不上，可能连累全家。',-2,'隐瞒被征发男丁的去向'] ]},
+15:{q:'东巡相关征发波及乡里，官府要求各户提供车马、粮食或协助。家中男丁已不在，如何应对？',c:'女性不应被直接套入成年男子的常规役籍；但官府征调财物、牲畜与家庭资源，会让留守者承受现实压力。',opts:[
+['如实说明家中劳力情况，按户承担力所能及的供给','你没有硬扛超出能力的要求，家中仍损失部分物资。',1,'家中物资减少'],
+['与邻里合并车马和粮食，一同完成供给','分摊了压力，也需要彼此信任。',1,'与邻里共同承担征调'],
+['先把老人孩子送到亲族家，再处理官府要求','家人暂时安全，但家庭被迫分开。',0,'家人暂时分居'],
+['藏起全部牲畜，拒绝任何核查','若被查出，可能被认定隐匿财产、抗拒征调。',-2,'隐匿牲畜与物资'] ]},
+16:{q:'北方边郡急需粮草，县里要求各户交纳或协助转运。家中没有成年男丁，你要想办法保住口粮。',c:'转运队伍通常需要被征调的劳力，但家庭仍可能承担粮食、牲畜和运输资源的压力。',opts:[
+['先核算家中口粮，再交纳可承担的部分','你保住了最低口粮线，也可能需要接受官府复核。',1,'家中余粮减少'],
+['向亲族借粮，约定秋收后归还','暂时渡过难关，但欠下明确债务。',0,'欠下粮债'],
+['把粮食分藏，避免一次被全部取走','短期增加安全感，搜检时却可能被视作隐匿。',0,'分藏粮食可能被查'],
+['谎报家中无粮，拒绝交纳','一旦核查出隐匿粮食，可能被追责。',-2,'虚报粮食存量'] ]},
+21:{q:'陈胜、吴广起事的消息传来，县城开始戒备。家中男丁可能被征去守城，你要决定如何安置家人。',c:'守城征发主要落在成年男子身上。留守女性要面对的，是家人被调离、城内物资紧张和是否带孩子避险。',opts:[
+['带老人孩子投奔附近亲族，暂避城防区域','你放弃部分家产，换取家人的机动空间。',1,'离开原居地'],
+['留在城中，提前储水储粮并照看家中','熟悉的住所仍有依托，但围困时补给可能中断。',0,'城内补给风险'],
+['与邻里约定互助，轮流照看老人孩子','互助能分担压力，也需要长期维系关系。',1,'邻里互助关系'],
+['独自带财物出逃，不顾同行家人','你失去家庭支持，途中也更容易遭到抢掠。',-2,'独自逃亡，失去家人照应'] ]},
+17:{q:'家中一名成年男子因迟到未完成差役，被押到县廷问罪。你需要决定如何应对。',c:'被追究的是家中承担差役的男子；你作为留守家人，要处理口粮、证人、求情与家庭安全。',opts:[
+['请邻里作证，说明迟到缘由','若证词可信，可能争取到核实机会。',1,'邻里证词可能被追问'],
+['带上家中口粮，托熟悉的小吏转交','你尽力照应被押之人，但可能被要求继续交付财物。',0,'向县廷送物留下记录'],
+['先安置老人孩子，避免全家同时陷入困境','你把家庭生存放在首位，但无法立刻帮助被押者。',1,'家庭成员暂时分开'],
+['闯入县廷劫人','你把全家拖入与官府的正面冲突，几乎没有退路。',-2,'劫夺被押人员','你闯入县廷劫人失败，当场遭到杀害。死因：冲击官府拘押场所时被守卫杀死。'] ]},
+22:{q:'县令召集城中丁壮守城，家中男丁被征去守门或运送守城物资。你要决定如何维持家计。',c:'守城丁壮主要是成年男子。女性留守家庭可能承担供给、照料和撤离安排，而不是被直接套入同一份丁壮名册。',opts:[
+['把粮食和饮水分批送到安全处，避免一次被搜空','你保住一部分家用，也要承担往返风险。',1,'城内物资转移'],
+['带老人孩子先离开可能交战的城门附近','你放弃部分家产，降低被战火波及的可能。',1,'家人离开城防区域'],
+['与邻里轮流照看家中老幼','互相照应让家庭不至于失去支撑。',1,'邻里互助关系'],
+['留在城门附近等待男丁归来，不作任何准备','战事一旦扩大，你和家人可能失去撤离机会。',-2,'滞留城防危险区域'] ]}
+};
+const tactic={
+qin:[['照章办事，留下凭据','托熟人打点，尽量避开锋芒','带家人先行转移','赌一把，隐瞒实情'],['向县廷如实报告','暂不表态，观察风向','求助族中长辈','私下接济对方']],
+han:[['向朝廷表明忠于中央','暂时中立，不轻易站队','依靠地方旧关系自保','跟随封国势力下注'],['按名册交纳，避免冲突','设法转移部分家产','带家人离开战区','向官府提供有用消息']],
+tang:[['留在原地，等待官军消息','尽快携家南撤','投靠熟悉的地方势力','利用职业技能换取庇护'],['交出财物，保住性命','藏好口粮与文书','与乡邻结伴同行','冒险走小路突围']],
+song:[['按要求交纳，避免激化冲突','分散藏匿少量财物','设法联系城外亲友','相信议和很快结束'],['优先保护老人孩子','趁夜寻找出城机会','托熟人打听名单与消息','留在家中等待官府安排']],
+ming:[['服从朝廷安排，保存实力','向可靠官员打听消息','先安置家眷与财产','贸然跟随权势人物'],['协助守城与运输','带家人向内地转移','藏粮并寻找安全住所','留在原地观望']]
+};
+const deathTemplates={qin:['你被按征发名册追查。秦末戍役制度严酷，失期与逃役可能招致严厉刑罚。','你在县廷盘查中被认定知情不告，牵连责任落到自己身上。','你误入交战双方的军阵，死于秦军与起义军交锋时的乱箭与践踏。','你因携带可疑文书被当作旧六国势力的同党，遭到拘捕后处死。'],han:['你在吴楚叛军与朝廷军队交战时被卷入战场，死于军阵冲突。','你被地方势力视作通敌者，叛乱平定后的清查使你失去性命。','你在军队征粮与道路封锁中断绝食物，最终死于饥病交加。'],tang:['你在叛军与官军争夺州县时遭到误认，死于战乱中的杀戮。','你在逃难途中被溃兵抢掠，伤重又缺少救治，最终死去。','你被迫留在失守城镇，战火与饥荒使你未能熬过围困。'],song:['你在城中搜括与饥荒中失去口粮，最终死于长期饥饿与疫病。','你在试图离城时被军队拦截，混乱中遭杀伤，未能抵达安全地带。','你被列入北迁俘虏队伍，途中因疾病、寒冷与饥饿死去。'],ming:['你在土木堡明军溃败时被瓦剌军俘获，随后死于战场与俘虏转运中的伤病。','你在北京保卫战期间未能及时避开攻防区域，死于城外战火。','你因依附失势权贵而遭到清算，在朝局更迭中失去性命。']};
+let state={dynasty:null,index:0,score:12,risks:[],identity:{},answers:[],dead:false,death:null,qinEventPos:0};
+const $=id=>document.getElementById(id);const letters=['A','B','C','D','E'];
+function renderDynasties(){ const playable=dynasties.filter(d=>d.id==='qin');$('dynasties').innerHTML=playable.map(d=>`<button class="dynasty selected" data-id="${d.id}"><strong>${d.name}朝</strong><small>${d.event}<br>${d.period}</small></button>`).join('');state.dynasty=playable[0];$('begin').textContent='开始秦朝人生';document.querySelectorAll('.dynasty').forEach(b=>b.onclick=()=>{document.querySelectorAll('.dynasty').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');state.dynasty=playable.find(d=>d.id===b.dataset.id);$('begin').textContent=`进入${state.dynasty.name}朝`})}
+function start(){if(!state.dynasty){state.dynasty=dynasties[0]}state.index=0;state.score=12;state.risks=[];state.identity={};state.answers=[];state.dead=false;state.death=null;state.qinEventPos=0;state.qinEasterEgg=Math.random()<0.08;state.windfall=false;$('home').classList.add('hidden');$('ending').classList.add('hidden');$('game').classList.remove('hidden');$('eraName').textContent=state.dynasty.event;$('feedback').innerHTML='';showQuestion()}
+function qinEventIndex(){return qinTimeline[state.qinEventPos]}
+function questionData(){let i=state.index,d=state.dynasty.id;if(i<4)return birth[i];if(d==='qin'){if(i===4)return {q:'你小时候受过怎样的教育？',c:'是否识字会直接影响你能否接触文书、账目和官府差事。家庭出身不等于个人必然识字，请按实际成长经历选择。',opts:[['家中有人识字，私下教过你，能读写常用字','识字',0],['长辈教过少量字，只认得简单字词','略识字',0],['跟师傅学手艺，只认得少量工匠记号','工匠记号',0],['从未受过识字教育，不识字','不识字',0]]};let bi=qinEventIndex();let q=banks.qin[bi];if(state.identity.gender==='female'&&qinFemaleOverrides[bi])q=qinFemaleOverrides[bi].q;if(state.identity.gender==='female'&&bi===1&&state.identity.family==='孤身')q='你独自维持一个小户，没有可以替你分担农活的成年男丁。里正仍按户核算赋役，你必须想办法维持生计。';if((bi===7&&(state.identity.gender==='female'||state.identity.education!=='识字'))||(bi===18&&!state.identity.hasClerk))q='你没有受过识字教育，县廷文书差事与你无缘。你仍要靠家中现有的本事和劳力谋生。';return {q,c:contextFor(i),opts:null}}return {q:banks[d][i-4],c:contextFor(i),opts:null}}
+function contextFor(i){let d=state.dynasty.id;let phase=i<11?'人生初期':i<21?'成年与变局':'历史危机与余生';if(d==='qin'&&i>=5){let bi=qinEventIndex();let extra='人生节点会跨越数年，不是每道题都发生在同一天。';if(state.identity.gender==='female')extra+='你以女性身份经历这一事件，家庭劳动与家人安危会影响选择。';if(state.identity.education==='不识字'||state.identity.education==='工匠记号')extra+='你不具备读写官府文书的能力，不能把文书差事当作现成出路。';return `${phase}。${extra}眼前事件会结合你的出身、能力和此前选择产生后果。`}return `${phase}。这是你人生中的第${i+1}个节点。时代不会停下来等你，眼前的选择可能影响之后的处境。`}
+function optionsFor(i){let d=state.dynasty.id;if(i<4)return birth[i].opts.map(o=>({label:o[0],value:o[1],score:o[2]}));if(d==='qin'&&i===4)return questionData().opts.map(o=>({label:o[0],value:o[1],score:o[2]}));if(d==='qin'&&i>=5){let bi=qinEventIndex();if(state.identity.gender==='female'&&bi===1&&state.identity.family==='孤身')return [['缩小耕种面积，优先保住口粮田','你减少了劳作范围，至少不至于因误农断粮。',1,null],['把田地短期租给邻近农户，换取粮食','你失去部分田地收益，但获得较稳定的口粮。',1,'田地收益减少'],['靠纺织和零工换取口粮','你不再独自承担全部农活，但收入并不稳定。',0,'零工收入不稳定'],['独自硬撑所有农活与家务','长期劳累让你病倒，田地也可能错过农时。',-2,'独自承担全部农活，体力透支']].map(x=>({label:x[0],text:x[1],score:x[2],risk:x[3]}));if(state.identity.gender==='female'&&qinFemaleOverrides[bi])return qinFemaleOverrides[bi].opts.map(x=>({label:x[0],text:x[1],score:x[2],risk:x[3]||null,deathText:x[4]||null}));let choices=qinChoices[bi+4];if(choices){let mapped=choices.map(x=>({label:x[0],text:x[1],score:x[2],risk:x[3]||null,deathText:x[4]||null}));if(bi===16&&state.qinEasterEgg&&state.identity.gender==='male')mapped.push({label:'临时协助秦军护粮，危急时刻救下一名军吏',text:'你在护粮冲突中立下军功。',score:0,easterEgg:true});return mapped}return [['按家中实际能力安排','你优先处理眼前最迫切的生活问题。',1,null],['向亲族邻里求助','你得到一些支持，但欠下人情。',0,'亲族邻里人情债'],['变卖部分家产换取口粮','眼前压力减轻，长期家计受损。',0,'家产减少'],['冒险隐瞒实情','短期也许躲过盘查，但风险正在累积。',-2,'隐瞒实情可能被追查']].map(x=>({label:x[0],text:x[1],score:x[2],risk:x[3]}))}let set=tactic[d][(i+(i>20?1:0))%2];let alt=tactic[d][(i+1)%2];let arr=[set[0],set[1],alt[0],alt[1]];return arr.map((label,j)=>({label,score:[1,0,2,-1][(j+i)%4],risk:j===3?'处境恶化':null,death:false}))}
+function renderQuestion(){let i=state.index,d=state.dynasty;$('chapter').textContent=`${d.name} · ${i<4?'出身与身份':d.id==='qin'&&i===4?'成长与教育':i<11?'少年与成长':i<21?'成年与谋生':i<29?'历史危机与余生':'晚年收束'}`;$('counter').textContent=`第 ${i+1} / 30 个节点 · 最多30个`;$('bar').style.width=`${(i/30)*100}%`;let q=questionData();$('question').textContent=q.q;$('context').textContent=q.c;$('score').textContent=state.score;$('risks').textContent=state.risks.length;$('feedback').innerHTML='';$('next').classList.add('hidden');$('options').innerHTML='';optionsFor(i).forEach((o,j)=>{let b=document.createElement('button');b.className='option';b.innerHTML=`<b>${letters[j]}.</b><span>${o.label}</span>`;b.onclick=()=>choose(j,o);$('options').appendChild(b)})}
+function showQuestion(){if(state.dynasty.id==='qin'&&state.qinEventPos>=qinTimeline.length){finish(false);return}if(state.dynasty.id==='qin'&&state.index>=5){let bi=qinEventIndex();if((bi===7&&(state.identity.gender==='female'||state.identity.education!=='识字'))||(bi===18&&!state.identity.hasClerk)){state.answers.push({question:bi===7?'县廷需要识字者誊写文书':'你没有接触官府文书的经历',choice:'不具备相应身份或经历，未进入此事件',result:'该事件与你的身份、能力或经历不符，因此没有出现。'});state.qinEventPos++;showQuestion();return}}if(state.index>=30){finish(false);return}renderQuestion()}
+function choose(j,o){document.querySelectorAll('.option').forEach(b=>b.disabled=true);let i=state.index,d=state.dynasty.id;let outcome=resolve(i,j,o);state.answers.push({question:questionData().q,choice:o.label,result:outcome.text});if(d==='qin'&&i>=5)state.qinEventPos++;if(outcome.death){state.dead=true;state.death=outcome.text;$('feedback').innerHTML=`<div class="feedback death"><strong>命数已尽</strong><br>${outcome.text}</div>`;$('next').textContent='查看死亡结局';$('next').classList.remove('hidden');$('next').onclick=()=>finish(true);return}state.score+=outcome.score;if(outcome.risk)state.risks.push(outcome.risk);$('score').textContent=state.score;$('risks').textContent=state.risks.length;$('feedback').innerHTML=`<div class="feedback">${outcome.text}${outcome.risk?`<br><strong>隐患记录：</strong>${outcome.risk}`:''}</div>`;$('next').classList.remove('hidden');$('next').textContent=(d==='qin'?state.qinEventPos>=qinTimeline.length:i===29)?'查看人生结局':'继续前行';$('next').onclick=()=>{if(d==='qin'?state.qinEventPos>=qinTimeline.length:state.index===29)finish(false);else{state.index++;showQuestion()}}}
+function resolve(i,j,o){let d=state.dynasty.id,ident=state.identity;
+if(i===0){ident.gender=o.value;return{score:0,text:`你以${o.label}的身份来到世间。这个身份会影响后续人生，但不会单独决定生死。`}}
+if(i===1){ident.class=o.value;return{score:o.score,text:`你的出身是${o.label}。${o.value==='士'?'家庭可能让你更容易接触教育资源，但不代表你天然识字。':o.value==='农'?'你熟悉土地与农事，家庭生计高度依赖劳力与收成。':o.value==='工'?'手艺可能成为谋生本钱，但需要看你是否真正学会。':'家中可能有经营资源，但财富也可能招来觊觎。'}`}}
+if(i===2){ident.family=o.value;return{score:o.score,text:`你的家族状况：${o.label}。这将影响危机中是否有人能接应你。`}}
+if(i===3){ident.region=o.value;return{score:o.score,text:`你在${o.label}长大。你的人生从这里开始。`}}
+if(d==='qin'&&i===4){ident.education=o.value;return{score:0,text:o.value==='识字'?'你能读写常用字，未来才可能在合适条件下接触文书、账目等事务；这不代表官府一定会录用你。':o.value==='略识字'?'你认得少量字词，但不足以独立承担正式文书工作。':'你没有接受系统识字教育，或只掌握少量工匠记号。谋生更依赖体力、农事、手艺与人际关系。'}}
+if(d==='qin'&&i>=5){let bi=qinEventIndex();if(o.easterEgg){state.windfall=true;return{score:24,text:'护粮队遭遇北方骑兵袭扰，混战中你救下秦军军吏，并斩获一名敌方甲首。军功经核验后，你依秦国军功爵制获赐爵位与田宅。你原本只是普通百姓，如今家中忽然有了大片田地与宅院，乡里一时都不敢相信——你竟靠一次军功，挣来了几辈子都未必攒得下的家业！'};}if(o.deathText)return{death:true,text:o.deathText};let score=o.score??0,risk=o.risk||null,text=o.text||'你做出了选择，眼前的处境发生了变化。';
+// 身份与能力只在相关情境中产生影响，不再给所有选项套用通用加减分。
+if(bi===1&&ident.gender==='male'&&ident.class==='农'&&ident.region==='乡村'&&j===0){score+=1;text+='你熟悉农事，按期应役至少避免了因误农而额外损失。'}
+if(bi===7&&ident.education==='识字'){if(j===0||j===1)ident.hasClerk=true;if(j===0){score+=1;text+='你确有读写能力，因此这份差事并非凭空落到你头上；但能否长期留用仍取决于县吏评价。'}}
+if(ident.family==='孤身'&&[1,2,16,21].includes(bi)&&j>=2){score-=1;risk=risk||'缺少亲族支援，遇事只能独自承担';}
+if(ident.region==='边镇'&&[20,21,22,23,26].includes(bi)&&j===0){risk=risk||'身处军事冲突频繁地区';}
+// 之前留下的逃役、隐匿或文书风险，在后续核查中可能兑现为致命后果。
+if(bi===17&&state.risks.some(x=>/逃役|隐匿人口|脱离户籍/.test(x))&&j===0){return{death:true,text:`你此前留下的记录被重新核对：${state.risks.filter(x=>/逃役|隐匿人口|脱离户籍/.test(x)).join('、')}。县吏追查到你，押解途中又遇上秦末动荡，你最终死于拘捕与混乱。死因：此前逃役或隐匿户籍风险在清查中兑现。`}}
+if(bi===26&&state.risks.length>=3&&j===3){return{death:true,text:`你此前已经留下多项隐患：${state.risks.slice(0,3).join('、')}。县城几经易手，各方都在清查可疑人员，你在冲突中被杀。死因：累积风险在秦末权力更迭中集中爆发。`}}
+return{score,risk,text}}
+// 其他朝代保留原有流程。
+let hardDeath=null;
+if(d==='han'&&i===9&&j===3&&ident.region==='京畿')hardDeath='你在吴王起兵后仍公开替叛军传递军情，周亚夫平叛后，你被按参与叛乱的地方人员清查。死因：七国之乱平定后的政治清算。';
+if(d==='tang'&&i===16&&j===3)hardDeath='你身处叛军控制与官军争夺的州县，仍选择留在城门外等待。双方交战时你被流矢击中，未能及时撤离。死因：安史之乱攻防战中的战场伤亡。';
+if(d==='song'&&i===20&&j===3)hardDeath='你相信议和之后一切都会恢复，拒绝为家人寻找藏身处。靖康之变中，金军索取人口与北迁俘虏，家人被强行带走。你在押送途中因饥寒与疾病死去。死因：北迁途中伤病与饥饿。';
+if(d==='ming'&&i===16&&j===3)hardDeath='你在土木堡明军溃败时仍留在军阵中心，没有随队伍寻找突围机会。瓦剌军合围，明军大量将士死伤，你死于溃败中的刀兵与践踏。死因：土木堡之变战场阵亡。';
+if(hardDeath)return{death:true,text:hardDeath};
+let score=o.score;let risk=null;let text='你暂时度过了这一关，但局势并没有因此变得简单。';
+if(j===0){score+=ident.family==='强宗族'?1:0;text='你选择遵循眼下的制度。至少在此刻，你没有成为最显眼的目标。'}
+if(j===1){score+=ident.class==='商'?1:0;risk='你留下了可被追查的财物或人情关系';text='你试图用资源换取转圜余地，眼前暂时有了退路，但也留下了痕迹。'}
+if(j===2){score+=ident.gender==='female'&&ident.family==='强宗族'?1:0;risk='迁移途中与原有关系网断开';text='你选择先保全家人。离开熟悉的地方并不容易，但至少避开了眼前的锋芒。'}
+if(j===3){score-=2;risk='你选择了高风险的投机路线';text='你赌了一把。事情暂时没有立刻失控，但有人记住了你的选择。'}
+if(ident.class==='士'&&['tang','song','ming'].includes(d)&&j===0)score+=1;
+if(ident.class==='农'&&j===2)score+=1;
+if(ident.class==='工'&&j===1)score+=1;
+if(ident.class==='商'&&j===1)score+=1;
+if(ident.family==='孤身'&&i>10)score-=1;
+if(ident.gender==='female'&&['song','ming'].includes(d)&&i>15&&j===3)score-=1;
+if(i>=20&&j===3){risk='在关键危机中选择孤注一掷';score-=1}
+if(state.risks.length>=3&&j===3&&i>20){return{death:true,text:`你此前已经留下多处把柄：${state.risks.slice(0,3).join('、')}。危机来临时，这些旧账同时发作。你被卷入当地军政势力的清查与冲突，最终死于乱军之中。死因：此前累积的风险在战乱中集中爆发。`}}
+return{score,risk,text}}
+function finish(dead){$('game').classList.add('hidden');$('ending').classList.remove('hidden');let d=state.dynasty;let alive=!dead;let title,story,lead;if(dead){title='你没能活下来';lead='命运在此刻画上句点';$('stamp').textContent='殁';story=`你生于${d.name}朝，经历了${state.index+1}个人生节点。你曾经做过的选择，最终把你带到了这里。${state.windfall?'你曾因军功受爵赐田，一度骤然富贵；但财富终究没能替你挡住最后的劫难。':''}${state.death}`;$('cause').innerHTML=`<div class="cause"><h3>你的死因</h3>${state.death}</div>`}else{let s=state.score;if(state.windfall){title='军功封爵：一朝暴富';lead='命里有财 · 破天富贵';story='你原本只是一个普通百姓，却在一次护粮冲突中立下军功。军功核验后，你获赐爵位与田宅。回乡那天，乡里人几乎认不出你：从前为几斗粮发愁，如今有田有宅，家中也不必再像从前那样为生计奔波。你没有成为秦朝的权贵，却凭一场意外的军功，彻底改写了家族命运。'}else if(s>=28){title='你活到了高寿';lead='命硬之人 · 终得善终';story='你没有成为史书中的人物，却在一次次动荡中保住了性命。你经历过征发、饥荒与战乱，也曾失去家产和故人。晚年时，你把日子过得平淡而踏实，后辈围坐身旁，听你讲起那些差点没能熬过去的年月。'}else if(s>=17){title='你活下来了';lead='历经颠沛 · 终见太平';story='你活过了最难熬的年月。你曾经搬家、变卖家产，也曾为了活命向现实低头。生活没有善待你，但你学会了在时代的缝隙里寻找出路。'}else if(s>=7){title='你勉强活到战后';lead='身心俱疲 · 余生不易';story='战乱结束时，你还活着，但身体与家业都已大不如前。你失去了一些亲人，也失去了曾经熟悉的生活。活下来本身，已经耗尽了你大半生的力气。'}else{title='你险些没能熬过去';lead='命悬一线 · 苟全性命';story='你一路跌跌撞撞，靠着运气与仅存的资源熬过了动荡。你没有真正安稳过，晚年也谈不上富足，但至少你还活着。'}$('stamp').textContent='生';$('cause').innerHTML=''}$('resultLead').textContent=lead;$('resultTitle').textContent=title;$('story').textContent=story;$('resultTags').innerHTML=[`${d.name}朝`,d.event,`生存值 ${state.score}`,`经历 ${state.index+1} 个节点（上限30）`,...(d.id==='qin'?[`教育 ${state.identity.education||'未记录'}`]:[]),...(state.windfall?['彩蛋：军功受爵、骤得田宅']:[]),`隐患 ${state.risks.length} 项`].map(x=>`<span class="tag">${x}</span>`).join('');window.finalText=`《生死有命》\n${d.name}朝｜${d.event}\n${title}\n${story}\n${dead?'死因：'+state.death:'生存值：'+state.score}`}
+$('begin').onclick=()=>{$('modal').classList.remove('hidden')};$('closeModal').onclick=()=>{$('modal').classList.add('hidden');start()};$('again').onclick=()=>{$('ending').classList.add('hidden');$('home').classList.remove('hidden');state.dynasty=dynasties[0];$('begin').textContent='开始秦朝人生';document.querySelectorAll('.dynasty').forEach(x=>x.classList.toggle('selected',x.dataset.id==='qin'))};$('copy').onclick=()=>{navigator.clipboard?.writeText(window.finalText).then(()=>{$('copy').textContent='已复制'}).catch(()=>{$('copy').textContent='复制失败'})};renderDynasties();
+</script></body></html>
